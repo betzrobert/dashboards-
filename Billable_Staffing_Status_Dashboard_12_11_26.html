@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billable Staffing Status Dashboard, December 11, 2026</title>
+<style>:root{color-scheme:light;--violet:#6F5BB5;--navy:#1C2A5E;--gold:#C89116;--green:#2E9E5B;--red:#C4402E;--teal:#2A8F9E;
+--bg:#E4E8F0;--surface:#fff;--ink:#1F2A3A;--muted:#5E6878;--line:#DDE2EB;--stripe:#F3F5FA;
+--font:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5}
+.slide{width:1440px;margin:24px auto;background:var(--surface);padding:40px 48px 36px;box-shadow:0 2px 4px rgba(20,31,69,.08),0 14px 40px rgba(20,31,69,.10)}
+h1{font-size:34px;line-height:1.1;margin:0;color:var(--navy);font-weight:800;letter-spacing:-.4px}
+.deck{margin:8px 0 0;color:var(--muted)}
+.lead{font-size:19px;line-height:1.4;margin:22px 0 26px;max-width:1000px;color:var(--ink)}
+.lead b{font-weight:700}
+h2{font-size:16px;margin:0 0 12px;color:var(--navy);font-weight:700}
+h2.gap{margin-top:30px}
+.two{display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap}
+.main{flex:1.6 1 600px;min-width:0}.side{flex:1 1 380px;min-width:0}
+.chart{width:100%;height:auto;display:block}
+.chart .bv{font-size:22px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:7px;stroke-linejoin:round}.chart .bv.sm{font-size:16px}
+.chart .bl{font-size:14px;font-weight:600;fill:var(--ink)}.chart .bs{font-size:12px;fill:var(--muted)}
+.chart .seg{font-size:12px;font-weight:700;fill:#fff}
+.chart .axis{stroke:var(--line);stroke-width:2}.chart .conn{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.chart .tgt{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}.chart .tl{font-size:13px;font-weight:700;fill:var(--ink)}
+.legend{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.legend dt{font-weight:700}.legend dd{margin:2px 0 0;color:var(--muted);font-size:13px}
+.legend i,.keyrow i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.ledger{list-style:none;margin:0;padding:0}
+.ledger li{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.ledger li:first-child{border-top:0;padding-top:0}
+.ledger .n{flex:0 0 52px;font-size:26px;font-weight:700;color:var(--navy);line-height:1.1}
+.cap{width:100%;border-collapse:collapse;font-size:13.5px}
+.cap th,.cap td{padding:8px 0;border-top:1px solid var(--line);text-align:left;font-weight:400}
+.cap th{font-weight:600}.cap td.num{text-align:right;font-weight:700}
+.small{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.steps{margin:14px 0 0;padding-left:18px}.steps li{margin:3px 0}
+.keyrow{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.old{list-style:none;margin:0;padding:0}
+.old li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.old li:first-child{border-top:0}
+.old .d{flex:0 0 46px;font-size:22px;font-weight:700;color:var(--navy);text-align:right;line-height:1.2}
+.old em{font-style:normal;font-size:12px}
+.watch{margin:26px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--stripe);font-size:13.5px}
+.tablewrap{margin-top:22px;overflow-x:auto}
+.grid{width:100%;border-collapse:collapse;font-size:13px}
+.grid thead th{background:var(--navy);color:#fff;font-weight:600;padding:9px 10px;text-align:left;font-size:12.5px;vertical-align:bottom}
+.grid th.num,.grid td.num{text-align:right;white-space:nowrap}
+.grid tbody th{vertical-align:top;text-align:left;font-weight:600;padding:8px 10px;white-space:nowrap}
+.grid td{padding:8px 10px;vertical-align:top}
+.grid tbody tr:nth-child(even){background:var(--stripe)}
+.grid .strong{font-weight:700}.grid .z{color:var(--muted)}.grid .plan{min-width:380px}
+.grid tr.sum{border-top:2px solid var(--navy);background:var(--surface)!important}
+.grid tr.exc{color:var(--muted)}.grid .mid{text-align:center}
+.foot{font-size:12px;color:var(--muted);margin:18px 0 0;max-width:1200px}
+@media print{body{background:#fff}.slide{box-shadow:none;margin:0;width:100%;break-after:page}}
+
+.slide{position:relative;border-top:6px solid var(--navy)}
+header{padding-bottom:14px;border-bottom:1px solid var(--line);position:relative}
+header::after{content:"";position:absolute;left:0;bottom:-1px;width:96px;height:3px;background:var(--gold)}
+.lead{background:var(--stripe);border-left:5px solid var(--navy);padding:16px 22px;margin:24px 0 30px;max-width:none;font-size:18px}
+h2{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.pf{display:flex;justify-content:space-between;margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.cap thead th{font-size:12px;color:var(--muted);font-weight:600;padding:0 0 6px;border-top:0}.cap thead th.num{text-align:right}.cap td{padding-right:8px}
+.chart .pro{font-size:15px;font-weight:700;fill:var(--teal)}.chart .pros{font-size:11px;fill:var(--teal)}
+
+.nwk{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.nwk i,.nwb i.bk{background:var(--navy)}.nwk i.nh,.nwb i.nh{background:var(--violet)}
+.nwk i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.nwr{display:flex;align-items:center;gap:12px;margin:6px 0}
+.nwl{flex:0 0 190px;font-size:13px;font-weight:600}
+.nwb{flex:1;display:flex;height:24px}
+.nwb i{display:block;height:24px;line-height:24px;text-align:center;color:#fff;font-style:normal;font-size:12px;font-weight:700}
+.nwb i.nh{color:#fff}
+.nwt{flex:0 0 28px;text-align:right;font-weight:700}
+.grid .plan{min-width:0;width:34%}
+.grid thead th{white-space:normal}
+.grid th.num,.grid td.num{padding-left:6px;padding-right:6px}
+.grid{table-layout:auto}
+body{overflow-x:hidden}
+.grid th.num,.grid td.num{min-width:0}
+.grid .plan{width:36%}
+.chart .sgw,.chart .sgd{font-size:20px;font-weight:700}.chart .sgw{fill:#fff}.chart .sgd{fill:#fff}.chart .sgs{font-size:12px;fill:#fff}.chart .sgds{font-size:12px;fill:#fff}
+</style></head><body><div class="wrap">
+
+<section class="slide">
+  <header><h1>Billable Staffing Status Dashboard</h1><p class="deck">Status as of Friday, December 11, 2026. Target: 35 vacancies.</p></header>
+  <p class="lead"><b>93 vacancies are in play (60 backfills, 33 new headcount). 56 already have a path to fill; 37 are in active recruiting, 2 over the target of 35.</b> The 1/18 academies will also hire 15 proactive seats to cover turnover during recruiting and training, so they fill 50 in all. Academy hires are billable on day 1.</p>
+  <div class="two">
+    <div class="main">
+      <h2>From Open to Filled</h2>
+      <svg viewBox="0 0 960 400" class="chart" role="img" aria-label="Bridge from 95 vacancies in play to 40 still in active recruiting, against a target of 35"><rect x="20" y="147.0" width="120" height="153.0" rx="3" fill="var(--navy)"/><rect x="20" y="62.9" width="120" height="82.6" rx="3" fill="var(--violet)"/><text x="80.0" y="219.5" text-anchor="middle" class="sgw">60</text><text x="80.0" y="237.5" text-anchor="middle" class="sgs">Backfill</text><text x="80.0" y="100.9" text-anchor="middle" class="sgd">33</text><text x="80.0" y="118.9" text-anchor="middle" class="sgds">New headcount</text><text x="80.0" y="53.9" text-anchor="middle" class="bv">93</text><text x="80.0" y="322" text-anchor="middle" class="bl">In Play Today</text><text x="80.0" y="339" text-anchor="middle" class="bs">Backfill and new headcount</text><line x1="140" y1="62.9" x2="186" y2="62.9" class="conn"/><rect x="186" y="62.9" width="120" height="45.9" rx="3" fill="var(--green)"/><text x="246.0" y="53.9" text-anchor="middle" class="bv">−18</text><text x="246.0" y="322" text-anchor="middle" class="bl">Offer / Aligned</text><text x="246.0" y="339" text-anchor="middle" class="bs">Starts 12/14 to 1/4</text><line x1="306" y1="108.8" x2="352" y2="108.8" class="conn"/><rect x="352" y="108.8" width="120" height="89.2" rx="3" fill="var(--teal)"/><rect x="352" y="198.0" width="120" height="38.2" rx="3" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="6 4"/><text x="412.0" y="215.1" text-anchor="middle" class="pro">+15</text><text x="412.0" y="230.1" text-anchor="middle" class="pros">proactive hires</text><text x="412.0" y="99.8" text-anchor="middle" class="bv">−35</text><text x="412.0" y="322" text-anchor="middle" class="bl">1/18 Academy</text><text x="412.0" y="339" text-anchor="middle" class="bs">35 open + 15 proactive = 50 hires</text><line x1="472" y1="198.0" x2="518" y2="198.0" class="conn"/><rect x="518" y="198.0" width="120" height="7.6" rx="3" fill="var(--gold)"/><text x="578.0" y="189.0" text-anchor="middle" class="bv">−3</text><text x="578.0" y="322" text-anchor="middle" class="bl">Agency Fill</text><text x="578.0" y="339" text-anchor="middle" class="bs">Incyte, 12/21</text><line x1="638" y1="205.7" x2="684" y2="205.7" class="conn"/><rect x="684" y="205.7" width="120" height="94.3" rx="3" fill="var(--red)"/><text x="744.0" y="196.7" text-anchor="middle" class="bv">37</text><text x="744.0" y="322" text-anchor="middle" class="bl">Actively Recruiting</text><text x="744.0" y="339" text-anchor="middle" class="bs">Sourcing and Interviewing</text><line x1="508" y1="210.8" x2="818" y2="210.8" class="tgt"/><text x="824" y="215.8" text-anchor="start" class="tl">Target: 35</text><line x1="20" y1="300" x2="804" y2="300" class="axis"/></svg>
+      <dl class="legend">
+        <div><dt><i style="background:var(--green)"></i>Offer / Candidate Aligned (18)</dt><dd>Technically open, but someone is aligned. Waiting on offer acceptance, approvals, or a start date.</dd></div>
+        <div><dt><i style="background:var(--teal)"></i>Academy-Planned (35)</dt><dd>Real vacancies filled from the 1/18 academy classes rather than one by one. The classes will hire 50, so 15 are proactive hires that fill vacancies opening from turnover during recruiting and training.</dd></div>
+        <div><dt><i style="background:var(--gold)"></i>Agency / Contractor Cover (3)</dt><dd>Incyte roles are covered by contractors while the agency works a 12/21 fill.</dd></div>
+        <div><dt><i style="background:var(--red)"></i>Actively Recruiting (37)</dt><dd>Sourcing and interviewing now. This is the number we track against 35.</dd></div>
+      </dl>
+      <h2 class="gap">New Headcount vs. Backfill</h2>
+      <p class="nwk"><span><i class="bk"></i>Backfill: 60 (billing lost today)</span><span><i class="nh"></i>New headcount: 33 (billing not yet started)</span></p>
+      <div class="nwr"><span class="nwl">Actively Recruiting</span><span class="nwb"><i class="bk" style="width:62.2%">23</i><i class="nh" style="width:37.8%">14</i></span><span class="nwt">37</span></div><div class="nwr"><span class="nwl">Offer / Candidate Aligned</span><span class="nwb"><i class="bk" style="width:29.7%">11</i><i class="nh" style="width:18.9%">7</i></span><span class="nwt">18</span></div><div class="nwr"><span class="nwl">Academy-Planned (1/18)</span><span class="nwb"><i class="bk" style="width:70.3%">26</i><i class="nh" style="width:24.3%">9</i></span><span class="nwt">35</span></div><div class="nwr"><span class="nwl">Agency / Contractor Cover</span><span class="nwb"><i class="bk" style="width:0.0%"></i><i class="nh" style="width:8.1%">3</i></span><span class="nwt">3</span></div>
+    </div>
+    <aside class="side">
+      <h2>Not Included in the 93</h2>
+      <ul class="ledger">
+        <li><span class="n">96</span><span><b>Boehringer Ingelheim.</b> Per Senior Operations leadership, filled with internal mobility from reverification season.</span></li>
+        <li><span class="n">30</span><span><b>Slated for the 12/7 Academy.</b> Gilead AA 14, Dexcom 7, Gilead Support Path 4, Novo Growth 3, Gilead L4P 2.</span></li>
+        <li><span class="n">2</span><span><b>Non-Billable Roles.</b> Pharmacovigilance Manager (Quality Assurance) and Workforce Operations Analyst (Patient Solutions).</span></li>
+        <li><span class="n">6</span><span><b>Scholar Rock ACEs on Hold</b> at the program director’s request.</span></li>
+      </ul>
+      <h2 class="gap">1/18 Academy: Filling 50 Seats</h2>
+      <table class="cap"><thead><tr><th scope="col">Class</th><th scope="col">Seats</th><th class="num" scope="col">Open Roles</th><th class="num" scope="col">Proactive</th></tr></thead><tbody>
+        <tr><th scope="row">Dexcom, Southpark</th><td>20</td><td class="num">10</td><td class="num">10</td></tr>
+        <tr><th scope="row">Gilead (AA and L4P), MGO</th><td>30</td><td class="num">25</td><td class="num">5</td></tr>
+        <tr><th scope="row">Total</th><td>50</td><td class="num">35</td><td class="num">15</td></tr>
+      </tbody></table>
+      <p class="small">Proactive hires fill vacancies that open from turnover during recruiting and training, so they are not counted in the 93. Gilead open roles: 9 AA and 16 L4P.</p>
+    </aside>
+  </div>
+<footer class="pf"><span>Talent Acquisition | Billable Staffing Status Dashboard | December 11, 2026</span><span>Page 1 of 3</span></footer>
+</section>
+
+<section class="slide">
+  <header><h1>Forecast and Time Open</h1><p class="deck">Projected from the plan dates below. Assumes no new vacancies are added.</p></header>
+  <p class="lead"><b>If every planned date holds, vacancies in play fall from 93 to 31 on 1/18 and 26 on 1/25, below the target of 35.</b> The 1/18 academies carry 35 of the 56 roles that already have a path.</p>
+  <div class="two">
+    <div class="main">
+      <h2>Vacancies in Play by Date</h2>
+      <svg viewBox="0 0 900 360" class="chart" role="img" aria-label="Projected vacancies in play by date, falling from 95 to 29 by 1/25 against a target of 35"><rect x="16" y="56.1" width="84" height="213.9" rx="3" fill="var(--navy)"/><text x="58.0" y="47.1" text-anchor="middle" class="bv">93</text><text x="58.0" y="292" text-anchor="middle" class="bl">Today</text><rect x="124" y="69.9" width="84" height="200.1" rx="3" fill="var(--navy)"/><text x="166.0" y="60.9" text-anchor="middle" class="bv">87</text><text x="166.0" y="292" text-anchor="middle" class="bl">12/14</text><text x="166.0" y="310" text-anchor="middle" class="bs">−6 resolved</text><rect x="232" y="99.8" width="84" height="170.2" rx="3" fill="var(--navy)"/><text x="274.0" y="90.8" text-anchor="middle" class="bv">74</text><text x="274.0" y="292" text-anchor="middle" class="bl">12/21</text><text x="274.0" y="310" text-anchor="middle" class="bs">−13 resolved</text><rect x="340" y="104.4" width="84" height="165.6" rx="3" fill="var(--navy)"/><text x="382.0" y="95.4" text-anchor="middle" class="bv">72</text><text x="382.0" y="292" text-anchor="middle" class="bl">1/4</text><text x="382.0" y="310" text-anchor="middle" class="bs">−2 resolved</text><rect x="448" y="118.2" width="84" height="151.8" rx="3" fill="var(--navy)"/><text x="490.0" y="109.2" text-anchor="middle" class="bv">66</text><text x="490.0" y="292" text-anchor="middle" class="bl">1/11</text><text x="490.0" y="310" text-anchor="middle" class="bs">−6 resolved</text><rect x="556" y="198.7" width="84" height="71.3" rx="3" fill="var(--green)"/><text x="598.0" y="189.7" text-anchor="middle" class="bv">31</text><text x="598.0" y="292" text-anchor="middle" class="bl">1/18</text><text x="598.0" y="310" text-anchor="middle" class="bs">−35 resolved</text><rect x="664" y="210.2" width="84" height="59.8" rx="3" fill="var(--green)"/><text x="706.0" y="201.2" text-anchor="middle" class="bv">26</text><text x="706.0" y="292" text-anchor="middle" class="bl">1/25</text><text x="706.0" y="310" text-anchor="middle" class="bs">−5 resolved</text><line x1="16" y1="189.5" x2="758" y2="189.5" class="tgt"/><text x="764" y="194.5" text-anchor="start" class="tl">Target: 35</text><line x1="16" y1="270" x2="748" y2="270" class="axis"/></svg>
+      <ul class="steps">
+        <li><b>12/14:</b> 6 Gilead AIA internal offers start.</li>
+        <li><b>12/21:</b> agency fill for Incyte (3) and 10 offers with 12/21 starts.</li>
+        <li><b>1/4:</b> CoAssist pending COO approval; Novo MASH offer.</li>
+        <li><b>1/11:</b> 6 Gilead AIA external hires start.</li>
+        <li><b>1/18:</b> academies for Dexcom, Gilead AA, and L4P: 35 open roles plus 15 proactive hires (50 total).</li>
+        <li><b>1/25:</b> remaining 5 Gilead AIA external hires start.</li>
+      </ul>
+    </div>
+    <aside class="side">
+      <h2>How Long Roles Have Been Open</h2>
+      <svg viewBox="0 0 520 290" class="chart" role="img" aria-label="Days open for counted vacancies"><rect x="24" y="154.0" width="78" height="94.5" fill="var(--red)"/><text x="63.0" y="206.0" text-anchor="middle" class="seg">15</text><rect x="24" y="122.0" width="78" height="30.5" fill="var(--green)"/><text x="63.0" y="142.0" text-anchor="middle" class="seg">5</text><rect x="24" y="115.6" width="78" height="4.9" fill="var(--teal)"/><rect x="24" y="102.8" width="78" height="11.3" fill="var(--gold)"/><text x="63.0" y="94.8" text-anchor="middle" class="bv sm">23</text><text x="63.0" y="272" text-anchor="middle" class="bl">0-14 days</text><rect x="136" y="141.2" width="78" height="107.3" fill="var(--red)"/><text x="175.0" y="199.6" text-anchor="middle" class="seg">17</text><rect x="136" y="90.0" width="78" height="49.7" fill="var(--green)"/><text x="175.0" y="119.6" text-anchor="middle" class="seg">8</text><rect x="136" y="70.8" width="78" height="17.7" fill="var(--teal)"/><text x="175.0" y="84.4" text-anchor="middle" class="seg">3</text><rect x="136" y="64.4" width="78" height="4.9" fill="var(--gold)"/><text x="175.0" y="56.4" text-anchor="middle" class="bv sm">29</text><text x="175.0" y="272" text-anchor="middle" class="bl">15-30 days</text><rect x="248" y="237.2" width="78" height="11.3" fill="var(--red)"/><rect x="248" y="205.2" width="78" height="30.5" fill="var(--green)"/><text x="287.0" y="225.2" text-anchor="middle" class="seg">5</text><rect x="248" y="122.0" width="78" height="81.7" fill="var(--teal)"/><text x="287.0" y="167.6" text-anchor="middle" class="seg">13</text><text x="287.0" y="114.0" text-anchor="middle" class="bv sm">20</text><text x="287.0" y="272" text-anchor="middle" class="bl">31-60 days</text><rect x="360" y="237.2" width="78" height="11.3" fill="var(--red)"/><text x="399.0" y="229.2" text-anchor="middle" class="bv sm">2</text><text x="399.0" y="272" text-anchor="middle" class="bl">60+ days</text><line x1="18" y1="250" x2="510" y2="250" class="axis"/></svg>
+      <p class="keyrow"><span><i style="background:var(--red)"></i>Actively Recruiting</span><span><i style="background:var(--green)"></i>Offer</span><span><i style="background:var(--teal)"></i>Academy</span><span><i style="background:var(--gold)"></i>Agency</span></p>
+      <p class="small">74 of 93 have a date. Days open run from the date each req was created. Roles without a req number, such as most Dexcom roles, have no age.</p>
+      <h2 class="gap">Open Longest</h2>
+      <ol class="old"><li><span class="d">98</span><span class="o"><b>Gilead AA</b> Program Trainer<br><em style="color:var(--red)">Actively Recruiting</em></span></li><li><span class="d">65</span><span class="o"><b>OPK Pharmacy</b> Pharmacist, PRN<br><em style="color:var(--red)">Actively Recruiting</em></span></li><li><span class="d">51</span><span class="o"><b>Gilead AA</b> Bilingual Team Lead, Patient Solutions<br><em style="color:var(--green)">Offer / Candidate Aligned</em></span></li><li><span class="d">49</span><span class="o"><b>Gilead AA</b> Patient Access Specialist<br><em style="color:var(--green)">Offer / Candidate Aligned</em></span></li><li><span class="d">46</span><span class="o"><b>Gilead Support Path</b> Patient Access Specialist<br><em style="color:var(--green)">Offer / Candidate Aligned</em></span></li><li><span class="d">46</span><span class="o"><b>Gilead L4P</b> Patient Access Specialist<br><em style="color:var(--teal)">Academy-Planned (1/18)</em></span></li></ol>
+    </aside>
+  </div>
+  <p class="watch"><b>Watch:</b> 30 of the 55 sourcing and offer roles show a target fill date that has already passed (17 are Gilead AIA, now re-targeted to 12/14, 1/11 and 1/25). Target dates need a refresh in the tracker.</p>
+<footer class="pf"><span>Talent Acquisition | Billable Staffing Status Dashboard | December 11, 2026</span><span>Page 2 of 3</span></footer>
+</section>
+
+<section class="slide">
+  <header><h1>Plan by Program</h1><p class="deck">Counted vacancies by how each one gets filled. Sorted by size.</p></header>
+  <div class="tablewrap"><table class="grid">
+    <thead><tr><th scope="col">Program</th><th class="num" scope="col">Counted</th><th class="num" scope="col">Actively Recruiting</th><th class="num" scope="col">Offer / Aligned</th><th class="num" scope="col">1/18 Academy</th><th class="num" scope="col">Agency</th><th class="num" scope="col">New HC / Backfill</th><th class="num" scope="col">Slated 12/7 (Not Counted)</th><th scope="col">Plan</th><th class="num" scope="col">Oldest (Days)</th></tr></thead>
+    <tbody><tr><th scope="row">Gilead AIA</th><td class="num strong">17</td><td class="num">11</td><td class="num">6</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">17 / 0</td><td class="num"><span class=z>–</span></td><td class="plan">6 internal offers start 12/14; 11 external hires: 6 start 1/11 and 5 start 1/25.</td><td class="num">23</td></tr><tr><th scope="row">Gilead L4P</th><td class="num strong">16</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">16</td><td class="num"><span class=z>–</span></td><td class="num">9 / 7</td><td class="num">2</td><td class="plan">All 16 fill from the 1/18 Gilead academy (shared 30-seat class with AA, 5 seats proactive). 2 customer service roles already aligned to the 12/7 academy.</td><td class="num">46</td></tr><tr><th scope="row">Gilead AA</th><td class="num strong">14</td><td class="num">3</td><td class="num">2</td><td class="num">9</td><td class="num"><span class=z>–</span></td><td class="num">1 / 13</td><td class="num">14</td><td class="plan">3 roles sourcing (Sr. Director, Program Trainer, Team Lead); 2 internal candidates aligned with offers in process (Bilingual Team Lead, Patient Access Specialist); 9 fill from the 1/18 Gilead academy (30 agents, MGO).</td><td class="num">98</td></tr><tr><th scope="row">Dexcom</th><td class="num strong">10</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">10</td><td class="num"><span class=z>–</span></td><td class="num">0 / 10</td><td class="num">7</td><td class="plan">10 fill from the 1/18 Dexcom class (20 agents, Southpark); the other 10 seats are proactive. 7 aligned to the 12/7 academy.</td><td class="num">0</td></tr><tr><th scope="row">OPK Pharmacy</th><td class="num strong">5</td><td class="num">5</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 5</td><td class="num"><span class=z>–</span></td><td class="plan">Open and sourcing; 2 pharmacy tech interviews scheduled.</td><td class="num">65</td></tr><tr><th scope="row">Galderma</th><td class="num strong">4</td><td class="num">3</td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 4</td><td class="num"><span class=z>–</span></td><td class="plan">3 in active sourcing; 1 offer in process.</td><td class="num">29</td></tr><tr><th scope="row">Gilead Support Path</th><td class="num strong">4</td><td class="num">1</td><td class="num">3</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 4</td><td class="num">4</td><td class="plan">3 internal-mobility offers in process; 4 aligned to the 12/7 academy; 1 upcoming need.</td><td class="num">46</td></tr><tr><th scope="row">Novo Growth</th><td class="num strong">4</td><td class="num">4</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 4</td><td class="num">3</td><td class="plan">Active sourcing. 3 more roles aligned to the 12/7 academy.</td><td class="num">25</td></tr><tr><th scope="row">Incyte</th><td class="num strong">3</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">3</td><td class="num">3 / 0</td><td class="num"><span class=z>–</span></td><td class="plan">Contractors in seat; agency working a 12/21 fill.</td><td class="num">25</td></tr><tr><th scope="row">Scholar Rock</th><td class="num strong">3</td><td class="num">3</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">1 / 2</td><td class="num"><span class=z>–</span></td><td class="plan">Sourcing and interviewing (2 with hiring manager). 6 ACEs on hold, not counted.</td><td class="num">16</td></tr><tr><th scope="row">Norditropin Trainers</th><td class="num strong">2</td><td class="num">1</td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 2</td><td class="num"><span class=z>–</span></td><td class="plan">1 offer in process; 1 open and sourcing.</td><td class="num">32</td></tr><tr><th scope="row">Sobi</th><td class="num strong">2</td><td class="num">1</td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 2</td><td class="num"><span class=z>–</span></td><td class="plan">1 offer in process; 1 interviewing.</td><td class="num">10</td></tr><tr><th scope="row">Astellas</th><td class="num strong">1</td><td class="num"><span class=z>–</span></td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 1</td><td class="num"><span class=z>–</span></td><td class="plan">Offer in process; start 12/21.</td><td class="num">16</td></tr><tr><th scope="row">CoAssist Pharmacy</th><td class="num strong">1</td><td class="num"><span class=z>–</span></td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">1 / 0</td><td class="num"><span class=z>–</span></td><td class="plan">Candidate aligned; pending COO approval.</td><td class="num">7</td></tr><tr><th scope="row">Nestle</th><td class="num strong">1</td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">1 / 0</td><td class="num"><span class=z>–</span></td><td class="plan">Candidate backed out; back to interviewing.</td><td class="num">18</td></tr><tr><th scope="row">Novo MASH</th><td class="num strong">1</td><td class="num"><span class=z>–</span></td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 1</td><td class="num"><span class=z>–</span></td><td class="plan">Offer in process; verbal made, awaiting call back.</td><td class="num">10</td></tr><tr><th scope="row">Pharma&amp;</th><td class="num strong">1</td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 1</td><td class="num"><span class=z>–</span></td><td class="plan">Open and sourcing; opened today.</td><td class="num">0</td></tr><tr><th scope="row">Sanofi</th><td class="num strong">1</td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 1</td><td class="num"><span class=z>–</span></td><td class="plan">Sourcing.</td><td class="num">2</td></tr><tr><th scope="row">Takeda Rare</th><td class="num strong">1</td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 1</td><td class="num"><span class=z>–</span></td><td class="plan">Interviews in progress.</td><td class="num">11</td></tr><tr><th scope="row">UCB</th><td class="num strong">1</td><td class="num"><span class=z>–</span></td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 1</td><td class="num"><span class=z>–</span></td><td class="plan">Offer in process; with hiring manager for alignment.</td><td class="num">4</td></tr><tr><th scope="row">Urogen</th><td class="num strong">1</td><td class="num">1</td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num"><span class=z>–</span></td><td class="num">0 / 1</td><td class="num"><span class=z>–</span></td><td class="plan">Open and sourcing.</td><td class="num">11</td></tr><tr class="sum"><th scope="row">Total Counted</th><td class="num strong">93</td><td class="num strong">37</td><td class="num strong">18</td><td class="num strong">35</td><td class="num strong">3</td><td class="num strong">33 / 60</td><td class="num strong">30</td><td class="plan">Target: 35 vacancies</td><td></td></tr><tr class="exc"><th scope="row">Boehringer Ingelheim</th><td class="num"><span class=z>–</span></td><td colspan="5" class="num mid">96 reqs, not counted</td><td class="num"><span class=z>–</span></td><td class="plan">Per Senior Operations leadership, all Boehringer openings are filled with internal mobility from reverification season.</td><td class="num">–</td></tr><tr class="exc"><th scope="row">Quality Assurance</th><td class="num"><span class=z>–</span></td><td colspan="5" class="num mid">1 req, not counted</td><td class="num"><span class=z>–</span></td><td class="plan">Pharmacovigilance Manager: non-billable role, tracked outside the billable funnel.</td><td class="num">–</td></tr><tr class="exc"><th scope="row">Patient Solutions</th><td class="num"><span class=z>–</span></td><td colspan="5" class="num mid">1 req, not counted</td><td class="num"><span class=z>–</span></td><td class="plan">Workforce Operations Analyst: non-billable role, tracked outside the billable funnel.</td><td class="num">–</td></tr></tbody></table></div>
+<footer class="pf"><span>Talent Acquisition | Billable Staffing Status Dashboard | December 11, 2026</span><span>Page 3 of 3</span></footer>
+</section>
+</div>
+<script>(function(){var w=document.querySelector('.wrap');function fit(){var z=Math.min(1,(window.innerWidth-24)/1440);w.style.zoom=z;}fit();window.addEventListener('resize',fit);window.addEventListener('beforeprint',function(){w.style.zoom=1});window.addEventListener('afterprint',fit);})();</script>
+</body></html>
